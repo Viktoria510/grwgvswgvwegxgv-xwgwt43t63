@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<button onclick="pokaz()">Pokaż tablicę</button>
+<button onclick="dodaj()">Dodaj auto</button>
+<button onclick="usunOstatnie()">Usuń ostatnie</button>
+<button onclick="dodajPoczatek()">Dodaj na początek</button>
+<button onclick="usunPierwsze()">Usuń pierwsze</button>
+<button onclick="skoda()">Czy jest Skoda</button>
+<button onclick="sortuj()">Sortuj</button>
+<button onclick="pierwsza()">Pierwsza pozycja</button>
+<button onclick="ile()">Liczba elementów</button>
+<button onclick="dwie()">Pierwsza i druga</button>
+<button onclick="linie()">W oddzielnych liniach</button>
+
+<div id="wynik"></div>
+
+<script>
+
+let auta = ["BMW","Audi","Opel","Skoda","Mercedes"];
+
+function pokaz(){
+document.getElementById("wynik").innerHTML = auta;
+}
+
+function dodaj(){
+auta.push("Toyota");
+pokaz();
+}
+
+function usunOstatnie(){
+auta.pop();
+pokaz();
+}
+
+function dodajPoczatek(){
+auta.unshift("Ford");
+pokaz();
+}
+
+function usunPierwsze(){
+auta.shift();
+pokaz();
+}
+
+function skoda(){
+if(auta.includes("Skoda")){
+document.getElementById("wynik").innerHTML = "Skoda jest w tablicy";
+}else{
+document.getElementById("wynik").innerHTML = "Nie ma Skody";
+}
+}
+
+function sortuj(){
+auta.sort();
+pokaz();
+}
+
+function pierwsza(){
+document.getElementById("wynik").innerHTML = auta[0];
+}
+
+function ile(){
+document.getElementById("wynik").innerHTML = auta.length;
+}
+
+function dwie(){
+document.getElementById("wynik").innerHTML = auta[0] + " " + auta[1];
+}
+
+function linie(){
+document.getElementById("wynik").innerHTML = auta.join("<br>");
+}
+
+</script>
+
+</body>
+</html>
